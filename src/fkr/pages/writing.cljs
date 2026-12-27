@@ -13,7 +13,7 @@
     [:h2 (if (and (seq emphasis) (.endsWith title emphasis))
            [:<> (subs title 0 (- (count title) (count emphasis))) [:em emphasis]]
            title)]
-    [:div.wr-lead (md/article lead)]
+    [:div.wr-lead (md/fragment lead)]
     (when pdf
       [:div.wr-read [:a {:href pdf} "Essay lesen " [:span {:aria-hidden true} "↗"]]
        [:span details]])]])

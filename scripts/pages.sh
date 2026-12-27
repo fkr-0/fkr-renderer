@@ -11,10 +11,10 @@ FKR_RENDERER_REVISION=$(git rev-parse HEAD)
 test "$FKR_RENDERER_REVISION" = "$(cat "$site/renderer.lock")"
 export FKR_RENDERER_REVISION FKR_CONTENT_REVISION
 unset GITHUB_SHA FKR_CONTENT_CACHE_PATH
-clojure scripts/assemble.clj "$site"
 pnpm run build:mermaid
 pnpm run build:badger
 python3 scripts/assets.py "$site"
+clojure scripts/assemble.clj "$site"
 # The EDN snapshot is a macro input outside the Shadow dependency graph.
 rm -rf .shadow-cljs/builds/build
 pnpm run shadow -- release build
@@ -25,6 +25,7 @@ pnpm run images:optimize
 pnpm run assets:minify
 node scripts/write-build-revision.cjs
 node scripts/check-build-links.cjs
+node scripts/check-editorial.cjs
 for p in index.html blog/index.html archive/index.html projects/index.html art/index.html writing/index.html about/index.html rss.xml sitemap.xml search-index.json 404.html; do
   test -s "build/$p" || { echo "Missing $p"; exit 1; }
 done

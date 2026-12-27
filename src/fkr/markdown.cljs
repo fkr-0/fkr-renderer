@@ -583,3 +583,10 @@
                         :repository-context repository-context
                         :initial-image-index (or initial-image-index 0))]
      (render-markdoc (insert-toc-after-title processed-ast toc-entries)))))
+
+(defn fragment
+  "Render short editorial copy without an article title or table of contents."
+  [text]
+  (let [tree (markdoc/transform (markdoc/parse (or text "")) #js{})]
+    (set! (.-name tree) "div")
+    (render-markdoc tree)))

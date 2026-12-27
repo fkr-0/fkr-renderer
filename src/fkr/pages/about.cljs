@@ -25,7 +25,7 @@
     [:div {:class "about-page-content" :style {:paddingTop "1rem"}}
      [typography {:variant "h3" :component "h1" :gutterBottom true :sx {:textAlign "center"}} "About Me"]
      [paper {:elevation 1 :sx {:p 3 :mt 2}}
-      [typography {:variant "body1" :component "div" :sx {:whiteSpace "pre-line"}} (md/article txt)]]
+      [typography {:variant "body1" :component "div" :sx {:whiteSpace "pre-line"}} (md/fragment txt)]]
      ;; The animated in-banner panel is rendered by fkr.components.banner;
      ;; this route remains the durable standalone /about page.
      ]))
@@ -54,4 +54,4 @@
          :role "region"
          :aria-labelledby "about-heading"}
     [typography {:id "about-heading" :variant "h4" :component "h2" :className "about-heading"} "About"]
-    [typography {:variant "body1" :component "div" :className "about-copy"} (md/article txt)]]])
+    [typography {:variant "body1" :component "div" :className "about-copy"} (md/fragment txt)]]])
