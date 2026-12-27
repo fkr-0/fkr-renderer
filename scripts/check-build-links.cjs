@@ -4,7 +4,7 @@ const { JSDOM } = require("jsdom");
 
 const repoRoot = path.resolve(__dirname, "..");
 const buildRoot = path.join(repoRoot, "build");
-const siteOrigin = "https://fkr.dev";
+const { origin: siteOrigin, base, prefix } = require("./site-url.cjs");
 
 function collectHtmlFiles(directory, files = []) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -17,8 +17,8 @@ function collectHtmlFiles(directory, files = []) {
 
 function pageUrl(file) {
   const relative = path.relative(buildRoot, file).split(path.sep).join("/");
-  if (relative === "index.html") return `${siteOrigin}/`;
-  return `${siteOrigin}/${relative.replace(/index\.html$/, "")}`;
+  if (relative === "index.html") return `${base}/`;
+  return `${base}/${relative.replace(/index\.html$/, "")}`;
 }
 
 function decodedPathname(pathname) {
@@ -36,7 +36,8 @@ function localCandidates(pathname) {
 }
 
 function resolveLocalPath(url) {
-  return localCandidates(url.pathname).find((candidate) => fs.existsSync(candidate)) || null;
+  if (!url.pathname.startsWith(prefix + "/")) return null;
+  return localCandidates(url.pathname.slice(prefix.length)).find((candidate) => fs.existsSync(candidate)) || null;
 }
 
 function htmlTarget(resolvedPath) {
@@ -118,6 +119,8 @@ function auditHtml(htmlFiles) {
         continue;
       }
       if (url.origin !== siteOrigin) continue;
+      // Absolute links to sibling Pages projects are external to this artifact.
+      if (prefix && raw.startsWith(siteOrigin + "/") && !url.pathname.startsWith(prefix + "/")) continue;
 
       checked += 1;
       const resolved = resolveLocalPath(url);

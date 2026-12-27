@@ -24,6 +24,7 @@ pnpm run images:strip-metadata
 pnpm run images:optimize
 pnpm run assets:minify
 node scripts/write-build-revision.cjs
+node scripts/mount.cjs
 node scripts/check-build-links.cjs
 node scripts/check-editorial.cjs
 for p in index.html blog/index.html archive/index.html projects/index.html art/index.html writing/index.html about/index.html rss.xml sitemap.xml search-index.json 404.html; do

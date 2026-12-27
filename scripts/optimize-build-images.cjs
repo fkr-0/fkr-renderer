@@ -123,11 +123,11 @@ function imageSpaceForUrl(sourceUrl) {
 }
 
 function responsiveRootFor(space) {
-  return path.join(space.root, ".responsive");
+  return path.join(space.root, "responsive");
 }
 
 function responsiveUrlFor(space, filename) {
-  return `${space.urlPrefix}.responsive/${filename}`;
+  return `${space.urlPrefix}responsive/${filename}`;
 }
 
 function ensureResponsiveSet(sourceUrl) {
@@ -139,7 +139,7 @@ function ensureResponsiveSet(sourceUrl) {
   if (
     !relative ||
     pathSegments.includes("..") ||
-    pathSegments.includes(".responsive") ||
+    pathSegments.includes("responsive") ||
     path.isAbsolute(relative)
   ) {
     return null;
