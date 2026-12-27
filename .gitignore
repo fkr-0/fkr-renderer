@@ -1,0 +1,7 @@
+/target/
+/build/
+/node_modules/
+/.shadow-cljs/
+/config.edn
+/resources/assets/js/badger.js
+/resources/assets/js/mermaid/

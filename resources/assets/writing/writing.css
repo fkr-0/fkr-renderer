@@ -1,0 +1,56 @@
+.writing {
+  --wr-blue: #203fc1;
+  box-sizing: border-box;
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 56px);
+  background: #faf9f5;
+  color: #18181c;
+  text-align: left;
+  font: 18px/1.53 Georgia, "Liberation Serif", serif;
+}
+.writing #writing-title {
+  color: var(--wr-blue);
+  font: 600 15px/1.4 system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+  padding: 0 0 13px;
+  margin: 0 0 clamp(24px, 4vw, 48px);
+}
+.writing article {
+  display: grid;
+  grid-template-columns: 39% minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 72px);
+}
+.writing .wr-cover {display: block; box-shadow: 0 8px 26px #201e301c, 0 1px 3px #201e3020;}
+.writing .wr-cover img {display: block; width: 100%; height: auto; margin: 0;}
+.writing .wr-meta, .writing .wr-read {font: 500 14px/1.5 system-ui, sans-serif; color: #555465;}
+.writing .wr-meta {color: var(--wr-blue);}
+.writing h2 {
+  font: normal clamp(35px, 4.2vw, 58px)/1.01 Georgia, "Liberation Serif", serif;
+  letter-spacing: -.035em;
+  color: inherit;
+  margin: 14px 0 22px;
+  text-wrap: balance;
+}
+.writing h2 em {color: var(--wr-blue);}
+.writing p {font: inherit; color: inherit; margin: 0 0 1em; text-wrap: pretty;}
+.writing .wr-lead {font-size: 1.27em; line-height: 1.3;}
+.writing .wr-read {display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; margin-top: 26px;}
+.writing .wr-read a {background: var(--wr-blue); color: white; text-decoration: none; padding: 13px 20px; font-weight: 650;}
+.writing .wr-read a:hover {background: #151f65;}
+.writing a:focus-visible {outline: 3px solid #18181c; outline-offset: 4px;}
+@media (max-width: 760px) {
+  .writing article {display: flex; flex-direction: column;}
+  .writing .wr-cover {width: min(65%, 245px); align-self: center;}
+  .writing {font-size: 17px;}
+}
+.writing article + article {
+  margin-top: clamp(40px, 6vw, 80px);
+  padding-top: 40px;
+  border-top: 1px solid var(--wr-blue);
+  scroll-margin-top: 100px;
+}
+.writing article + article h2 {margin-top: 0; hyphens: auto; overflow-wrap: anywhere;}

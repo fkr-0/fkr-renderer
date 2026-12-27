@@ -1,0 +1,39 @@
+{
+  "name": "fkr-renderer",
+  "version": "0.2.0-rc.2",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.4",
+    "c8": "^11.0.0",
+    "esbuild": "^0.27.3",
+    "jsdom": "^28.1.0",
+    "playwright": "1.60.0",
+    "shadow-cljs": "^2.28.15"
+  },
+  "scripts": {
+    "shadow": "node scripts/shadow-cljs.cjs",
+    "build:badger": "esbuild src/js/badger/index.mjs --bundle --format=iife --target=es2018 '--external:/assets/js/mermaid/*' --outfile=resources/assets/js/badger.js",
+    "build:mermaid": "rm -rf resources/assets/js/mermaid && esbuild node_modules/mermaid/dist/mermaid.core.mjs --bundle --format=esm --splitting --minify --outdir=resources/assets/js/mermaid --entry-names=mermaid-runtime '--chunk-names=chunks/[name]-[hash]'",
+    "images:strip-metadata": "node scripts/strip-build-image-metadata.cjs",
+    "images:optimize": "node scripts/optimize-build-images.cjs",
+    "assets:minify": "node scripts/minify-build-assets.cjs",
+    "pages": "bash scripts/pages.sh"
+  },
+  "dependencies": {
+    "@emotion/react": "11.11.1",
+    "@emotion/styled": "11.11.0",
+    "@markdoc/markdoc": "^0.3.5",
+    "@mui/icons-material": "^5.14.18",
+    "@mui/lab": "^5.0.0-alpha.163",
+    "@mui/material": "^5.11.12",
+    "create-react-class": "^15.6.3",
+    "fuse.js": "^7.0.0",
+    "marked": "^17.0.3",
+    "mermaid": "^12.0.0",
+    "mui-image": "^1.0.7",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-helmet": "^6.1.0"
+  }
+}
