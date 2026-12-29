@@ -1055,7 +1055,7 @@ picture.responsive-image > img {
 
 @media (min-width: 900px) {
     .blog-post-page .markdown-image-frame,
-    .blog-post-page .markdown-fence {
+    .blog-post-page .markdown-fence--mermaid {
         width: min(900px, calc(100vw - 4rem));
         max-width: none;
         margin-left: 50%;
