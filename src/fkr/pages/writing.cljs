@@ -3,20 +3,22 @@
             [fkr.editorial :refer [essays]]
             [fkr.markdown :as md]))
 
-(defn entry [{:keys [id cover alt pdf title emphasis lead meta details]}]
-  [:article {:id id}
-   (when cover
-     [:a.wr-cover {:href pdf :aria-label (str title " als PDF öffnen")}
-      [:img {:src cover :alt alt :width 800 :height 1131}]])
-   [:div.wr-copy
-    [:div.wr-meta meta]
-    [:h2 (if (and (seq emphasis) (.endsWith title emphasis))
-           [:<> (subs title 0 (- (count title) (count emphasis))) [:em emphasis]]
-           title)]
-    [:div.wr-lead (md/fragment lead)]
-    (when pdf
-      [:div.wr-read [:a {:href pdf} "Essay lesen " [:span {:aria-hidden true} "↗"]]
-       [:span details]])]])
+(defn entry [{:keys [id cover alt pdf url label title emphasis lead meta details]}]
+  (let [href (or pdf url)
+        action (or label (if pdf "Essay lesen" "Online lesen"))]
+    [:article {:id id}
+     (when cover
+       [:a.wr-cover {:href href :aria-label (str title (if pdf " als PDF öffnen" " öffnen"))}
+        [:img {:src cover :alt alt :width 800 :height 1131}]])
+     [:div.wr-copy
+      [:div.wr-meta meta]
+      [:h2 (if (and (seq emphasis) (.endsWith title emphasis))
+             [:<> (subs title 0 (- (count title) (count emphasis))) [:em emphasis]]
+             title)]
+      [:div.wr-lead (md/fragment lead)]
+      (when href
+        [:div.wr-read [:a {:href href} action " " [:span {:aria-hidden true} "↗"]]
+         (when details [:span details])])]]))
 
 (defrecord WritingLandingPageRenderer [data]
   PageRenderer

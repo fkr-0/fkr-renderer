@@ -24,6 +24,7 @@
   align-items: start;
   gap: clamp(24px, 5vw, 72px);
 }
+.writing .wr-copy:only-child {grid-column: 1 / -1;}
 .writing .wr-cover {display: block; box-shadow: 0 8px 26px #201e301c, 0 1px 3px #201e3020;}
 .writing .wr-cover img {display: block; width: 100%; height: auto; margin: 0;}
 .writing .wr-meta, .writing .wr-read {font: 500 14px/1.5 system-ui, sans-serif; color: #555465;}
